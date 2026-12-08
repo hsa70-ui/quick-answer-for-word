@@ -1,0 +1,23 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.crt
+data/
+# Source documents are personal: only the folder's README is committed.
+sources/*
+!sources/README.txt
+
+# Made by "npm run catalog" / setup.ps1 on each PC.
+catalog/
+
+# Word lock files and scratch test documents; only the sample is shared.
+~$*
+test/*
+!test/sample-questions.docx

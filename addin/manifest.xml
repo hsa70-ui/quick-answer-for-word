@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>86b83b4b-4fca-470d-94d0-c8cc0b472fd5</Id>
+  <Version>1.4.0.0</Version>
+  <ProviderName>Quick Answer</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Quick Answer"/>
+  <Description DefaultValue="Right-click a question and choose Answer this question to have the answer written directly below it."/>
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://localhost:3000/blank.html"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.3"/>
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/blank.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <Runtimes>
+          <Runtime resid="QA.Runtime.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="QA.GetStarted.Title"/>
+            <Description resid="QA.GetStarted.Description"/>
+            <LearnMoreUrl resid="QA.Blank.Url"/>
+          </GetStarted>
+          <FunctionFile resid="QA.Runtime.Url"/>
+          <!-- Ribbon button: the guaranteed trigger. Word does not show add-in items on the
+               right-click menus of headings, list items or table cells, so this button
+               (Home tab) covers those. Remove this ExtensionPoint to hide it. -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="QuickAnswer.Group">
+                <Label resid="QA.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="QA.Icon.16"/>
+                  <bt:Image size="32" resid="QA.Icon.32"/>
+                  <bt:Image size="80" resid="QA.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="QuickAnswer.RibbonAnswer">
+                  <Label resid="QA.Ribbon.Label"/>
+                  <Supertip>
+                    <Title resid="QA.Button.Label"/>
+                    <Description resid="QA.Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="QA.Icon.16"/>
+                    <bt:Image size="32" resid="QA.Icon.32"/>
+                    <bt:Image size="80" resid="QA.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>answerQuestion</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+          <ExtensionPoint xsi:type="ContextMenu">
+            <OfficeMenu id="ContextMenuText">
+              <Control xsi:type="Button" id="QuickAnswer.AnswerQuestion">
+                <Label resid="QA.Button.Label"/>
+                <Supertip>
+                  <Title resid="QA.Button.Label"/>
+                  <Description resid="QA.Button.Tooltip"/>
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="QA.Icon.16"/>
+                  <bt:Image size="32" resid="QA.Icon.32"/>
+                  <bt:Image size="80" resid="QA.Icon.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>answerQuestion</FunctionName>
+                </Action>
+              </Control>
+            </OfficeMenu>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="QA.Icon.16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
+        <bt:Image id="QA.Icon.32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+        <bt:Image id="QA.Icon.80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="QA.Runtime.Url" DefaultValue="https://localhost:3000/commands.html"/>
+        <bt:Url id="QA.Blank.Url" DefaultValue="https://localhost:3000/blank.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="QA.Button.Label" DefaultValue="Answer this question"/>
+        <bt:String id="QA.GetStarted.Title" DefaultValue="Quick Answer is ready"/>
+        <bt:String id="QA.Group.Label" DefaultValue="Quick Answer"/>
+        <bt:String id="QA.Ribbon.Label" DefaultValue="Answer"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="QA.Button.Tooltip" DefaultValue="Writes the answer directly below the selected question."/>
+        <bt:String id="QA.GetStarted.Description" DefaultValue="Select a question, then right-click it and choose Answer this question, or click Answer on the Home tab."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

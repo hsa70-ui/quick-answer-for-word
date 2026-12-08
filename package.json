@@ -1,0 +1,37 @@
+{
+  "name": "word-answer-addin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend + static host for the 'Answer this question' Word add-in.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test \"server/test/*.test.js\"",
+    "certs": "office-addin-dev-certs install",
+    "sideload": "office-addin-debugging start addin/manifest.xml desktop --app word --no-debug --no-live-reload",
+    "unsideload": "office-addin-debugging stop addin/manifest.xml desktop",
+    "catalog": "node -e \"require('fs').mkdirSync('catalog',{recursive:true});require('fs').copyFileSync('addin/manifest.xml','catalog/manifest.xml');console.log('catalog/manifest.xml updated - restart Word')\"",
+    "helper:start": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/helper.ps1 -Action start",
+    "helper:stop": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/helper.ps1 -Action stop",
+    "helper:status": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/helper.ps1 -Action status",
+    "autostart": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/helper.ps1 -Action install",
+    "autostart:remove": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/helper.ps1 -Action uninstall"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "@anthropic-ai/sdk": "^1.18.0",
+    "adm-zip": "^0.6.1",
+    "express": "^5.3.0",
+    "marked": "^18.4.0",
+    "pdfjs-dist": "^6.5.438",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^3.0.1"
+  }
+}

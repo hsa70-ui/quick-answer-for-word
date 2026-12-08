@@ -1,0 +1,5 @@
+{
+  "name": "Economics (example)",
+  "description": "Economics questions: supply and demand, markets, elasticity, market failure, government intervention, macroeconomic objectives, inflation, unemployment, GDP, fiscal and monetary policy, international trade.",
+  "maxTokens": 32000
+}
