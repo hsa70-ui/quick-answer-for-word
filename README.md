@@ -17,7 +17,15 @@ Windows and desktop Word only.
 
 ## Install
 
-**Easiest: let Claude Code do it.** Open this folder in Claude Code and say:
+**Get the files.** Either clone the repository:
+
+```powershell
+git clone https://github.com/hsa70-ui/quick-answer-for-word.git
+```
+
+or use GitHub's green Code button → Download ZIP and unzip it. Put the folder somewhere it can stay (for example `Documents`), because it must not be moved after setup.
+
+**Easiest: let Claude Code do the rest.** Open the folder in Claude Code and say:
 
 > Set this up for me.
 
